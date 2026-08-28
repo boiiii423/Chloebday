@@ -1,0 +1,352 @@
+body {
+    background: linear-gradient(135deg, #ffd6e8, #d9c2ff);
+    font-family: Arial, sans-serif;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 100vh;
+    margin: 0;
+
+    text-align: center;
+}
+
+h1 {
+    font-size: 50px;
+    margin-bottom: 15px;
+}
+
+p {
+    font-size: 22px;
+}
+
+button {
+    font-size: 18px;
+    padding: 15px 30px;
+
+    background-color: white;
+
+    border: none;
+    border-radius: 25px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+.rarity {
+    width: 250px;
+    height: auto;
+}
+
+#openingScreen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    height: 100vh;
+
+    transition: opacity 1s ease;
+}
+
+#birthdayScreen {
+    display: none;
+
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 100vh;
+
+    opacity: 0;
+}
+
+.fade-out {
+    opacity: 0;
+}
+
+.fade-in {
+    animation: fadeIn 1.5s ease forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Sparkles */
+
+.sparkle {
+    position: fixed;
+
+    font-size: 18px;
+
+    pointer-events: none;
+
+    z-index: 9999;
+
+    animation: sparkleFall 3s linear forwards;
+}
+
+@keyframes sparkleFall {
+
+    0% {
+        transform: translateY(-10vh) rotate(0deg) scale(0.7);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(360deg) scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* Diamonds */
+
+.diamonds {
+    font-size: 30px;
+    margin: 15px;
+}
+
+
+/* Menu */
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    margin-top: 20px;
+}
+
+.menu-button {
+    background: white;
+
+    padding: 12px 25px;
+
+    border-radius: 25px;
+
+    text-decoration: none;
+    color: black;
+
+    font-weight: bold;
+
+    transition: 0.2s;
+}
+
+.menu-button:hover {
+    transform: scale(1.08);
+}
+
+
+/* Sections */
+
+.section {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    padding: 40px;
+
+    box-sizing: border-box;
+}
+
+.section h2 {
+    font-size: 40px;
+}
+
+.section p {
+    max-width: 700px;
+}
+
+
+/* Photos */
+
+.photo-row {
+    display: flex;
+
+    justify-content: center;
+    gap: 20px;
+
+    flex-wrap: wrap;
+
+    margin-top: 25px;
+}
+
+.photo-row img {
+    width: 220px;
+    height: 280px;
+
+    object-fit: cover;
+
+    border-radius: 20px;
+
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+
+    transition: 0.2s;
+}
+
+.photo-row img:hover {
+    transform: scale(1.05);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+#memories,
+#message,
+#raritySection,
+#photos {
+    width: 100%;
+}
+
+.section {
+    display: none;
+
+    min-height: 100vh;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    padding: 40px;
+    box-sizing: border-box;
+}
+
+/* Rarity Section */
+
+.rarity-section-image {
+    width: 300px;
+    height: auto;
+}
+
+/* Rarity Gallery */
+
+.rarity-gallery {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 20px;
+
+    flex-wrap: wrap;
+
+    max-width: 900px;
+
+    margin-top: 25px;
+    margin-bottom: 25px;
+}
+
+.rarity-gallery img {
+    width: 200px;
+    height: 200px;
+
+    object-fit: contain;
+
+    background: rgba(255, 255, 255, 0.35);
+
+    padding: 10px;
+
+    border-radius: 20px;
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+
+    transition: 0.3s;
+}
+
+.rarity-gallery img:hover {
+    transform: scale(1.1) rotate(2deg);
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    h1 {
+        font-size: 32px;
+        padding: 0 15px;
+    }
+
+    p {
+        font-size: 18px;
+        padding: 0 15px;
+    }
+
+    .rarity {
+        width: 180px;
+    }
+
+    .rarity-section-image {
+        width: 220px;
+    }
+
+    #openingScreen {
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    #birthdayScreen {
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    .menu {
+        width: 90%;
+    }
+
+    .menu-button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .section {
+        padding: 25px 15px;
+    }
+
+    .section h2 {
+        font-size: 30px;
+    }
+
+    .photo-row {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .photo-row img {
+        width: 85%;
+        max-width: 320px;
+        height: auto;
+    }
+
+    button {
+        font-size: 16px;
+        padding: 12px 22px;
+    }
+}
